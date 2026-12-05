@@ -1,0 +1,815 @@
+<!--
+  ══════════════════════════════════════════════════════════
+  ★ B안(기존 운영자 · 사업권 인수 프레임) — A안에서 복제해 히어로 · 이유 · 추천 구매자 문구만 바꾼 버전
+  양산(복제) 시 수정 위치 가이드 — 이 파일을 복제한 뒤 아래만 바꾸면 됩니다
+  1) <title>, meta description          : 페이지 검색 노출 문구
+  2) hero h1 / hero-sub                 : 첫 화면 헤드라인 · 소개
+  3) hero-specs (차량/구조변경/교육/가격): 상단 요약 수치
+  4) photo-slot 3곳                     : 차량 외관 · 내부 · 운영 현장 사진
+  5) 운영 사례 3칸                      : 실제 행사 기록
+  6) price 섹션 : 가격 정책 · 포함 항목 · 비교표 (가격 미공개 정책 유지)
+  7) form-alt 카카오 링크 · tel 링크      : 문의 연결 (pf.kakao.com/…)
+  8) sticky-bar 문구                     : 하단 고정바
+  ※ 공정위 정보공개서 수치(비교 표)는 기준연도 갱신 시 각주의 연도만 수정
+  ══════════════════════════════════════════════════════════
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>완성형 커피차 사업 인수 | 기존 운영자를 위한 턴키 패키지</title>
+<meta name="description" content="구조변경·인테리어·장비·운영 시스템이 완성된 커피차 사업 패키지. 카페 · 음료 사업자가 케이터링 채널을 통째로 인수해 바로 확장하는 구조.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211b14;
+    --ink-soft:#4a4238;
+    --muted:#8a7f70;
+    --paper:#f6f2ea;
+    --paper-2:#efe9dd;
+    --line:#d8d0c0;
+    --line-dark:#3a322a;
+    --brass:#a6855a;
+    --brass-deep:#8a6a41;
+    --dark:#191512;
+    --serif:'Noto Serif KR',serif;
+    --sans:'Noto Sans KR',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    font-weight:300;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.75;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  section{padding:110px 0;}
+  .sec-head{margin-bottom:64px;}
+  .sec-no{
+    font-family:var(--sans);
+    font-size:12px;font-weight:500;
+    letter-spacing:.35em;
+    color:var(--brass-deep);
+    text-transform:uppercase;
+    display:block;margin-bottom:18px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-size:clamp(26px,3.4vw,38px);
+    font-weight:600;
+    line-height:1.35;
+    letter-spacing:-0.02em;
+  }
+  .sec-head p.lede{
+    margin-top:16px;
+    font-size:15.5px;
+    color:var(--muted);
+    max-width:640px;
+  }
+  .rule{height:1px;background:var(--line);border:none;}
+  .dark{background:var(--dark);color:#e8e2d6;}
+  .dark h2{color:#f3ede1;}
+  .dark .sec-no{color:var(--brass);}
+  .dark .rule{background:var(--line-dark);}
+  .dark .lede{color:#a29889;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:0 0 90px;
+    background:
+      linear-gradient(180deg,rgba(20,16,12,.55) 0%,rgba(20,16,12,.82) 62%,#191512 100%),
+      var(--dark);
+    color:#efe9dc;
+    position:relative;
+  }
+  .hero .wrap{width:100%;}
+  .hero-tag{
+    font-size:12px;letter-spacing:.4em;color:var(--brass);
+    margin-bottom:28px;font-weight:500;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-size:clamp(34px,5.4vw,62px);
+    font-weight:600;
+    line-height:1.28;
+    letter-spacing:-0.02em;
+    color:#f5efe2;
+    max-width:760px;
+  }
+  .hero h1 em{font-style:normal;color:var(--brass);}
+  .hero-sub{
+    margin-top:30px;
+    font-size:16.5px;
+    color:#b7ac9b;
+    max-width:600px;
+    line-height:1.9;
+  }
+  .hero-specs{
+    margin-top:54px;
+    display:flex;flex-wrap:wrap;
+    border-top:1px solid rgba(166,133,90,.35);
+  }
+  .hero-specs div{
+    padding:22px 44px 0 0;
+    margin-right:44px;
+  }
+  .hero-specs dt{
+    font-size:11.5px;letter-spacing:.25em;color:#8d8272;
+    margin-bottom:8px;
+  }
+  .hero-specs dd{
+    font-family:var(--serif);
+    font-size:19px;color:#ece4d4;font-weight:500;
+  }
+  .hero-cta{margin-top:56px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    padding:17px 44px;
+    font-size:14.5px;font-weight:500;
+    letter-spacing:.08em;
+    text-decoration:none;
+    border:1px solid var(--brass);
+    transition:background .2s,color .2s;
+  }
+  .btn-solid{background:var(--brass);color:#17120d;}
+  .btn-solid:hover{background:#c2a06e;}
+  .btn-ghost{color:#e6ddcc;border-color:rgba(230,221,204,.4);}
+  .btn-ghost:hover{border-color:var(--brass);color:var(--brass);}
+
+  /* ---------- SPEC TABLE (핵심 요약) ---------- */
+  .spec-table{width:100%;border-collapse:collapse;}
+  .spec-table th,.spec-table td{
+    border-bottom:1px solid var(--line);
+    padding:20px 8px;
+    text-align:left;
+    vertical-align:top;
+  }
+  .spec-table th{
+    font-family:var(--serif);
+    font-weight:600;font-size:15.5px;
+    width:220px;color:var(--ink);
+  }
+  .spec-table td{font-size:15px;color:var(--ink-soft);}
+  .spec-table tr:first-child th,.spec-table tr:first-child td{border-top:2px solid var(--ink);}
+  .keynote{
+    margin-top:56px;
+    padding:34px 40px;
+    border-left:2px solid var(--brass);
+    background:var(--paper-2);
+    font-family:var(--serif);
+    font-size:18.5px;line-height:1.8;font-weight:500;
+  }
+  .keynote small{
+    display:block;margin-top:12px;
+    font-family:var(--sans);font-weight:300;
+    font-size:13.5px;color:var(--muted);
+  }
+
+  /* ---------- VEHICLE (사진) ---------- */
+  .vehicle-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .photo-slot{
+    aspect-ratio:4/3;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--muted);
+    font-size:13.5px;letter-spacing:.1em;
+  }
+  .photo-slot::before{
+    content:"PHOTO";font-family:var(--serif);
+    font-size:13px;letter-spacing:.4em;color:var(--brass-deep);
+  }
+  .photo-img{
+    width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+    border:1px solid var(--line);
+  }
+  .dark .photo-img{border-color:var(--line-dark);}
+  .example-tag{
+    display:block;margin-top:10px;
+    font-size:11px;letter-spacing:.28em;color:var(--brass-deep);
+  }
+  .dark .example-tag{color:var(--brass);}
+  .photo-cap{
+    margin-top:6px;
+    font-size:14px;color:var(--ink-soft);
+  }
+  .photo-cap b{font-family:var(--serif);font-weight:600;color:var(--ink);display:block;margin-bottom:4px;font-size:16px;}
+  .dark .photo-cap b{font-family:var(--serif);font-weight:600;color:#e8e0d0;display:block;margin-bottom:4px;font-size:16px;}
+  .dark .photo-cap{color:#a89d8c;}
+  .dark .equip-list li{border-bottom-color:var(--line-dark);}
+  .dark .equip-list li span:first-child{color:#e8e0d0;}
+  .dark .equip-list li span:last-child{color:#8d8272;}
+  .equip-list{margin-top:72px;}
+  .equip-list h3{
+    font-family:var(--serif);font-size:21px;font-weight:600;margin-bottom:28px;
+  }
+  .equip-list ul{list-style:none;}
+  .equip-list li{
+    display:flex;justify-content:space-between;gap:24px;
+    padding:15px 4px;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .equip-list li span:first-child{color:var(--ink);font-weight:400;}
+  .equip-list li span:last-child{color:var(--muted);text-align:right;max-width:55%;}
+
+  /* ---------- ASSETS ---------- */
+  .asset-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:2px solid #3f362c;
+  }
+  .asset-item{
+    padding:38px 32px 42px 0;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .asset-item:nth-child(3n+2),.asset-item:nth-child(3n){padding-left:32px;border-left:1px solid var(--line-dark);}
+  .asset-item .no{
+    font-family:var(--serif);font-size:14px;color:var(--brass);
+    letter-spacing:.2em;display:block;margin-bottom:16px;
+  }
+  .asset-item h4{
+    font-family:var(--serif);font-size:18px;font-weight:600;
+    color:#efe7d8;margin-bottom:12px;
+  }
+  .asset-item p{font-size:14px;color:#9d9384;line-height:1.8;}
+
+  /* ---------- CASE / PROOF ---------- */
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .case-item .photo-slot{aspect-ratio:1/1;}
+  .case-item figcaption{margin-top:14px;font-size:14px;color:var(--ink-soft);}
+  .case-item figcaption b{font-family:var(--serif);font-weight:600;color:var(--ink);display:block;font-size:15.5px;margin-bottom:3px;}
+  .placeholder-note{
+    margin-top:26px;font-size:13px;color:var(--muted);
+    border-top:1px dashed var(--line);padding-top:14px;
+  }
+
+  /* ---------- WHY ---------- */
+  .why-list{max-width:780px;}
+  .why-item{
+    display:grid;grid-template-columns:70px 1fr;gap:28px;
+    padding:40px 0;border-bottom:1px solid var(--line);
+  }
+  .why-item:first-child{border-top:2px solid var(--ink);}
+  .why-item .no{
+    font-family:var(--serif);font-size:26px;color:var(--brass-deep);font-weight:500;
+  }
+  .why-item h3{
+    font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:10px;
+  }
+  .why-item p{font-size:15px;color:var(--ink-soft);}
+
+  /* ---------- 30일 과정 ---------- */
+  .edu-table{width:100%;border-collapse:collapse;}
+  .edu-table th,.edu-table td{
+    border-bottom:1px solid var(--line-dark);
+    padding:24px 16px 24px 0;text-align:left;vertical-align:top;
+  }
+  .edu-table th{
+    font-family:var(--serif);font-weight:600;font-size:16px;
+    color:var(--brass);white-space:nowrap;width:190px;
+  }
+  .edu-table td{font-size:14.5px;color:#b0a695;}
+  .edu-table td b{color:#e8e0d0;font-weight:500;}
+  .edu-note{margin-top:34px;font-size:13.5px;color:#8d8272;}
+
+  /* ---------- BUYER ---------- */
+  .buyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink);}
+  .buyer-item{padding:36px 40px 36px 0;border-bottom:1px solid var(--line);}
+  .buyer-item:nth-child(2n){border-left:1px solid var(--line);padding-left:40px;}
+  .buyer-item p{font-family:var(--serif);font-size:17.5px;font-weight:500;line-height:1.7;color:var(--ink);}
+  .buyer-item p span{color:var(--brass-deep);margin-right:12px;font-size:14px;}
+
+  /* ---------- PRICE ---------- */
+  .price-box{max-width:820px;}
+  .price-label{
+    font-size:12.5px;letter-spacing:.35em;color:var(--brass);margin-bottom:24px;font-weight:500;
+  }
+  .price-amount{
+    font-family:var(--serif);
+    font-size:clamp(44px,7vw,76px);
+    font-weight:600;color:#f3ecdd;
+    letter-spacing:-0.02em;line-height:1.15;
+  }
+  .price-amount small{
+    font-size:.38em;color:#8d8272;font-weight:500;letter-spacing:.05em;
+  }
+  .price-incl{
+    margin-top:44px;
+    border-top:1px solid var(--line-dark);
+    padding-top:34px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px 40px;
+    font-size:14.5px;color:#b0a695;
+  }
+  .price-incl li{list-style:none;padding:6px 0 6px 18px;position:relative;}
+  .price-incl li::before{
+    content:"";position:absolute;left:0;top:16px;
+    width:7px;height:1px;background:var(--brass);
+  }
+  .price-flow{
+    margin-top:56px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line-dark);
+  }
+  .price-flow div{padding:26px 26px 0 0;}
+  .price-flow div:not(:first-child){border-left:1px solid var(--line-dark);padding-left:26px;}
+  .price-flow dt{font-size:11.5px;letter-spacing:.25em;color:#8d8272;margin-bottom:10px;}
+  .price-flow dd{font-family:var(--serif);font-size:17px;color:#e8e0d0;font-weight:500;}
+  .price-caution{
+    margin-top:34px;padding-top:26px;
+    border-top:1px solid var(--line-dark);
+    font-size:13px;color:#7d7466;line-height:1.9;
+  }
+
+  /* ---------- COMPARISON ---------- */
+  .cmp{
+    margin-top:80px;
+  }
+  .cmp h3{
+    font-family:var(--serif);font-size:23px;font-weight:600;
+    color:#efe7d8;margin-bottom:10px;
+  }
+  .cmp .cmp-lede{font-size:14px;color:#9d9384;margin-bottom:36px;}
+  .cmp-scroll{overflow-x:auto;}
+  .cmp-table{width:100%;min-width:640px;border-collapse:collapse;}
+  .cmp-table th,.cmp-table td{
+    border-bottom:1px solid var(--line-dark);
+    padding:18px 14px 18px 0;
+    text-align:left;vertical-align:top;
+    font-size:14px;color:#b0a695;
+  }
+  .cmp-table thead th{
+    font-family:var(--serif);font-weight:600;font-size:15px;
+    color:#e8e0d0;border-bottom:2px solid #4d443a;
+    padding-bottom:14px;
+  }
+  .cmp-table thead th:last-child{color:var(--brass);}
+  .cmp-table td:first-child{
+    font-weight:500;color:#cfc6b4;white-space:nowrap;
+  }
+  .cmp-table td:last-child{color:#e8e0d0;}
+  .cmp-table .num{
+    font-family:var(--serif);font-size:16px;color:#e8e0d0;font-weight:500;
+  }
+  .cmp-table td:last-child .num{color:var(--brass);}
+  .cmp-table td .sub{display:block;font-size:12.5px;color:#7d7466;margin-top:4px;}
+  .cmp-note{
+    margin-top:22px;font-size:12.5px;color:#7d7466;line-height:1.9;
+  }
+
+  /* ---------- FORM ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;max-width:820px;}
+  .field{margin-bottom:34px;}
+  .field label{
+    display:block;font-size:13px;letter-spacing:.12em;
+    color:var(--muted);margin-bottom:10px;font-weight:400;
+  }
+  .field input,.field select,.field textarea{
+    width:100%;background:transparent;
+    border:none;border-bottom:1px solid #4d443a;
+    padding:12px 2px;font-family:var(--sans);font-size:16px;
+    color:#efe8da;border-radius:0;outline:none;
+    transition:border-color .2s;
+  }
+  .field textarea{resize:vertical;min-height:96px;}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brass);}
+  .field select{color:#efe8da;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8d8272 50%),linear-gradient(135deg,#8d8272 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;}
+  .field select option{color:#211b14;}
+  .form-foot{grid-column:1/-1;margin-top:8px;}
+  .form-foot .btn{width:auto;}
+  .form-note{margin-top:22px;font-size:13px;color:#8d8272;line-height:1.9;}
+  .form-alt{
+    margin-top:48px;padding-top:30px;
+    border-top:1px solid var(--line-dark);
+    display:flex;gap:40px;flex-wrap:wrap;font-size:14.5px;color:#a89d8c;
+  }
+  .form-alt a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(166,133,90,.4);padding-bottom:2px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--dark);color:#6f6659;
+    padding:44px 0 130px;font-size:12.5px;line-height:1.9;
+  }
+
+  /* ---------- STICKY BAR ---------- */
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(23,19,15,.96);
+    border-top:1px solid rgba(166,133,90,.3);
+    backdrop-filter:blur(8px);
+  }
+  .sticky-inner{
+    max-width:1080px;margin:0 auto;
+    padding:14px 28px;
+    display:flex;align-items:center;gap:20px;
+  }
+  .sticky-inner .brand{
+    font-family:var(--serif);font-weight:600;color:#e8e0cf;
+    font-size:15px;letter-spacing:.05em;white-space:nowrap;
+  }
+  .sticky-inner .desc{font-size:13px;color:#8d8272;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sticky-bar .btn{padding:13px 30px;font-size:13.5px;white-space:nowrap;}
+  .sticky-bar .btn-ghost{color:#cfc6b4;border-color:rgba(207,198,180,.35);}
+  .sticky-bar .btn-ghost:hover{color:var(--brass);border-color:var(--brass);}
+
+  @media (max-width:860px){
+    section{padding:76px 0;}
+    .vehicle-grid,.case-grid,.buyer-grid,.form-grid{grid-template-columns:1fr;}
+    .asset-grid{grid-template-columns:1fr;}
+    .asset-item:nth-child(3n+2),.asset-item:nth-child(3n){padding-left:0;border-left:none;}
+    .price-incl{grid-template-columns:1fr;}
+    .price-flow{grid-template-columns:1fr 1fr;gap:0 0 24px;}
+    .price-flow div:nth-child(3){border-left:none;padding-left:0;}
+    .buyer-item:nth-child(2n){border-left:none;padding-left:0;}
+    .hero-specs{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;border-top:none;}
+    .hero-specs div{padding:18px 0 0;margin:0;border-top:1px solid rgba(166,133,90,.35);}
+    .hero h1{font-size:31px;}
+    .sticky-inner{justify-content:space-between;gap:10px;}
+    .sticky-inner .brand{display:none;}
+    .sticky-inner .desc{display:none;}
+    .sticky-inner{padding:12px 20px;}
+    .sticky-bar .btn{padding:13px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. 첫 화면 -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="hero-tag">PREMIUM COFFEE TRUCK · TURNKEY BUSINESS ACQUISITION</p>
+    <h1>장비와 운영 체계가 완성된<br><em>커피차 사업권</em>을<br>통째로 인수하는 것</h1>
+    <p class="hero-sub">
+      구조변경과 인테리어가 끝난 2024년식 LPG 봉고에 제조 설비, 수납 · 냉장 설비,
+      레시피 · 원가표 · 운영 매뉴얼 · 견적 시스템까지 실제 운영 기준으로 갖춰진 사업 환경입니다.
+      운영 중인 카페 · 음료 사업에 케이터링 채널을 더하거나, 두 번째 사업을 검증된 환경으로 시작할 수 있도록 1개월 교육과 현장 동행까지 함께 인수됩니다.
+    </p>
+    <div class="hero-specs">
+      <div><dt>차량</dt><dd>2024년식 LPG 봉고</dd></div>
+      <div><dt>구조변경 · 인테리어</dt><dd>완료</dd></div>
+      <div><dt>교육 · 동행</dt><dd>1개월 포함</dd></div>
+      <div><dt>가격 안내</dt><dd>상담 후 개별 안내</dd></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#consult" class="btn btn-solid">상담 신청하기</a>
+      <a href="#summary" class="btn btn-ghost">패키지 자세히 보기</a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. 패키지 핵심 요약 -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01 &mdash; OVERVIEW</span>
+      <h2>패키지 핵심 요약</h2>
+      <p class="lede">이 패키지는 차량 한 대의 매입이 아니라, 실제 운영 기준으로 완성된 커피차 사업 환경 전체를 인수하는 것입니다.</p>
+    </div>
+    <table class="spec-table">
+      <tr><th>대상 차량</th><td>2024년식 LPG 봉고 (커피차 전용)</td></tr>
+      <tr><th>구조변경</th><td>커피차 구조변경 완료 &mdash; 별도 행정 절차 없이 운영 가능</td></tr>
+      <tr><th>내부 인테리어</th><td>제조 동선 기준으로 완성된 내부 인테리어</td></tr>
+      <tr><th>제조 설비</th><td>커피 제조 설비 및 내부 수납 · 냉장 설비 포함</td></tr>
+      <tr><th>운영 자산</th><td>메뉴 레시피, 원가표, 운영 매뉴얼, 견적서 템플릿, 브랜드 자료, SNS 콘텐츠</td></tr>
+      <tr><th>교육 지원</th><td>인수 후 1개월 교육 및 현장 동행</td></tr>
+      <tr><th>가격 체계</th><td>차량 · 구조변경 · 인테리어 · 장비 · 운영 시스템 · 교육까지 하나의 패키지로 산정합니다. 구성별 근거와 함께 상담에서 안내됩니다.</td></tr>
+    </table>
+    <div class="keynote">
+      커피차 창업에서 가장 오래 걸리는 구간은 차량 구입이 아니라, 구조변경 · 인테리어 · 설비 · 운영 체계를 하나로 맞추는 과정입니다.
+      이 패키지는 그 과정이 이미 끝난 상태로 인수할 수 있다는 점이 핵심 가치입니다.
+      <small>실제 운영 이력과 세부 사양은 상담 시 자료로 안내됩니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 차량 외관과 내부 설비 -->
+<section class="dark" id="vehicle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02 &mdash; VEHICLE &amp; EQUIPMENT</span>
+      <h2>차량 외관과 내부 설비</h2>
+      <p class="lede">외관 상태와 내부 동선, 설비 배치는 실차 확인에서 그대로 확인하실 수 있습니다.</p>
+    </div>
+    <div class="vehicle-grid">
+      <figure>
+        <img class="photo-img" src="imagegen-UuRl91B89dsvABC4.png" alt="커피차 외관 예시 렌더링 이미지">
+        <span class="example-tag">EXAMPLE RENDER</span>
+        <figcaption class="photo-cap"><b>외관</b>예시 렌더링 이미지. 실차 사진은 상담 이후 단계에서 제공됩니다.</figcaption>
+      </figure>
+      <figure>
+        <img class="photo-img" src="imagegen-PjsrLzB8uMe9v9mW.png" alt="커피차 내부 예시 렌더링 이미지">
+        <span class="example-tag">EXAMPLE RENDER</span>
+        <figcaption class="photo-cap"><b>내부</b>예시 렌더링 이미지. 실차 사진은 상담 이후 단계에서 제공됩니다.</figcaption>
+      </figure>
+    </div>
+    <div class="equip-list">
+      <h3>내부 설비 구성</h3>
+      <ul>
+        <li><span>커피 제조 설비</span><span>에스프레소 머신 · 그린더 등 제조에 필요한 설비 일체</span></li>
+        <li><span>수납 설비</span><span>원두 · 재료 · 소모품 수납이 정리된 내부 수납 구조</span></li>
+        <li><span>냉장 설비</span><span>우유 · 디저트 등 보관용 내부 냉장 설비</span></li>
+        <li><span>전기 · 급수 계통</span><span>운영 기준에 맞춰 정리된 차량 내 전기 · 급수 구성</span></li>
+      </ul>
+      <p class="placeholder-note">이미지는 구성 참고용 예시 렌더링이며 실차가 아닙니다. 실차 사진과 설비 세부 모델명 · 연식은 상담 이후 자료로 제공됩니다. 이 페이지에는 확정된 정보만 표기합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 포함 자산 목록 -->
+<section class="dark" id="assets">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03 &mdash; WHAT IS INCLUDED</span>
+      <h2>포함 자산 목록</h2>
+      <p class="lede">차량과 설비뿐 아니라, 운영을 바로 시작할 수 있게 해 주는 자산 전부가 패키지에 포함됩니다.</p>
+    </div>
+    <div class="asset-grid">
+      <div class="asset-item"><span class="no">01</span><h4>차량</h4><p>2024년식 LPG 봉고. 구조변경 완료 상태로 인수됩니다.</p></div>
+      <div class="asset-item"><span class="no">02</span><h4>제조 설비</h4><p>커피 제조에 필요한 설비 일체. 사용 방법까지 교육에서 이어집니다.</p></div>
+      <div class="asset-item"><span class="no">03</span><h4>수납 · 냉장 설비</h4><p>재료 보관과 현장 운영에 맞춘 내부 수납 · 냉장 구성.</p></div>
+      <div class="asset-item"><span class="no">04</span><h4>메뉴 레시피</h4><p>검증된 메뉴 구성과 레시피. 첫 날부터 동일한 퀄리티로 제조할 수 있습니다.</p></div>
+      <div class="asset-item"><span class="no">05</span><h4>원가표 · 견적서 템플릿</h4><p>손익이 보이는 원가표와, 바로 발행할 수 있는 견적서 양식.</p></div>
+      <div class="asset-item"><span class="no">06</span><h4>운영 매뉴얼</h4><p>하루 운영 흐름, 준비 · 철수, 행사 대응까지 정리된 매뉴얼.</p></div>
+      <div class="asset-item"><span class="no">07</span><h4>브랜드 자료</h4><p>로고 · 메뉴판 · 출력물 등 브랜드 운영에 필요한 디자인 자산.</p></div>
+      <div class="asset-item"><span class="no">08</span><h4>SNS 콘텐츠</h4><p>예약 문의로 이어지는 SNS 운영용 콘텐츠 기본 구성.</p></div>
+      <div class="asset-item"><span class="no">09</span><h4>교육 · 현장 동행</h4><p>인수 후 1개월간 제조 · 운영 · 접수 교육과 실전 현장 동행.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 실제 운영 사례 -->
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04 &mdash; OPERATION RECORD</span>
+      <h2>실제 운영 사례</h2>
+      <p class="lede">이 차량과 운영 체계가 실제 현장에서 어떻게 운영되었는지 확인할 수 있습니다.</p>
+    </div>
+    <div class="case-grid">
+      <figure class="case-item">
+        <div class="photo-slot">운영 현장 사진 자리</div>
+        <figcaption><b>운영 사례 1</b>행사 유형 · 운영 내용 한 줄 요약</figcaption>
+      </figure>
+      <figure class="case-item">
+        <div class="photo-slot">운영 현장 사진 자리</div>
+        <figcaption><b>운영 사례 2</b>행사 유형 · 운영 내용 한 줄 요약</figcaption>
+      </figure>
+      <figure class="case-item">
+        <div class="photo-slot">운영 현장 사진 자리</div>
+        <figcaption><b>운영 사례 3</b>행사 유형 · 운영 내용 한 줄 요약</figcaption>
+      </figure>
+    </div>
+    <p class="placeholder-note">
+      이 섹션은 실제 운영 기록으로 채워 넣는 자리입니다. 구체적 행사명 · 규모 · 제조량은 확인 가능한 실제 데이터로만 기재하세요.
+      추정치나 과장된 수치는 사용하지 않습니다.
+    </p>
+  </div>
+</section>
+
+<!-- 6. 창업 준비 시간을 줄이는 이유 -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05 &mdash; WHY THIS SAVES MONTHS</span>
+      <h2>창업 준비 시간을 줄이는 이유</h2>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <span class="no">01</span>
+        <div>
+          <h3>행정이 끝난 차량</h3>
+          <p>커피차 구조변경은 차종 선택부터 인증, 변경 등록까지 가장 오래 걸리는 단계입니다. 이 패키지는 그 절차가 완료된 차량을 그대로 인수합니다.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="no">02</span>
+        <div>
+          <h3>완성된 내부 인테리어</h3>
+          <p>제조 · 수납 · 냉장 동선이 실제 운영을 기준으로 정리되어 있습니다. 처음부터 다시 설계하고 시공을 반복하는 비용과 시간이 필요 없습니다.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="no">03</span>
+        <div>
+          <h3>운영 시스템과 현장 경험이 함께 넘어옵니다</h3>
+          <p>레시피, 원가표, 견적서 템플릿, 운영 매뉴얼은 시행착오로 만들어지는 자산입니다. 행사 운영에서 검증된 실무 흐름까지 그대로 이어받아, 새 채널을 시험 구축하는 단계를 건너뜁니다.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <span class="no">04</span>
+        <div>
+          <h3>인수 후에도 운영 리듬을 함께 맞춥니다</h3>
+          <p>인수 후 1개월간 교육과 현장 동행이 이어져, 기존 인력이 없어도 새 채널의 운영 리듬을 실제 현장에서 검증하며 안착시킬 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 인수 후 30일 교육 과정 -->
+<section class="dark" id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06 &mdash; 30-DAY PROGRAM</span>
+      <h2>인수 후 30일 교육 과정</h2>
+      <p class="lede">인수가 끝난 뒤에 관계가 끝나는 것이 아니라, 실제 운영에 올라설 때까지 함께합니다.</p>
+    </div>
+    <table class="edu-table">
+      <tr><th>1주차</th><td><b>차량 · 설비 적응</b><br>차량 점검 루틴, 설비 세팅과 청소 · 관리, 제조 환경에 대한 기본 적응</td></tr>
+      <tr><th>2주차</th><td><b>제조 교육</b><br>포함된 레시피 기준의 음료 제조, 퀄리티 유지, 재료 관리와 원가 감각</td></tr>
+      <tr><th>3주차</th><td><b>운영 교육</b><br>견적 · 접수 응대, 일정 관리, 행사 준비와 철수 흐름, 운영 매뉴얼 실습</td></tr>
+      <tr><th>4주차</th><td><b>현장 동행</b><br>실제 운영 현장에서의 동행 지원. 현장에서 발생하는 변수에 대한 대응까지 함께</td></tr>
+    </table>
+    <p class="edu-note">교육 일정과 세부 커리큘럼은 인수자의 준비 상황에 맞춰 조정되며, 상담 시 구체적인 진행 방식을 안내해 드립니다.</p>
+  </div>
+</section>
+
+<!-- 8. 추천 구매자 -->
+<section id="buyer">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">07 &mdash; WHO THIS FITS</span>
+      <h2>이런 분께 맞는 패키지입니다</h2>
+    </div>
+    <div class="buyer-grid">
+      <div class="buyer-item"><p><span>&mdash;</span>운영 중인 카페 · 베이커리에 점포 없이 확장되는 커피차 · 케이터링 채널을 추가하려는 운영자</p></div>
+      <div class="buyer-item"><p><span>&mdash;</span>음료 · F&amp;B 사업자로, 설비와 운영 체계를 새로 구축하는 비용과 시간을 줄이려는 분</p></div>
+      <div class="buyer-item"><p><span>&mdash;</span>연예인 · 관공서 · 기업 행사 수요를 B2B 채널로 확보하려는 케이터링 · 이벤트 운영자</p></div>
+      <div class="buyer-item"><p><span>&mdash;</span>두 번째 사업으로, 검증된 운영 환경을 통째로 인수하려는 분</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. 패키지 가격 -->
+<section class="dark" id="price">
+  <div class="wrap">
+    <div class="price-box">
+      <span class="sec-no">08 &mdash; PACKAGE PRICE</span>
+      <p class="price-label">INVESTMENT STRUCTURE</p>
+      <p class="price-amount">하나의 패키지로 <small>/ 가격은 상담 시 안내</small></p>
+      <p class="price-struct" style="margin-top:26px;max-width:640px;font-size:15px;color:#b0a695;line-height:1.9;">
+        가격은 차량 · 구조변경 · 인테리어 · 장비 등 유형 자산과, 레시피 · 운영 체계 · 브랜드 자료 · 교육 등 무형 자산으로 구분해 산정합니다.
+        상담에서는 구성 항목별 근거를 표로 정리해 함께 드리기 때문에, 어떤 부분에 투자되는지 명확하게 확인하실 수 있습니다.
+      </p>
+      <ul class="price-incl">
+        <li>2024년식 LPG 봉고 차량</li>
+        <li>커피차 구조변경 완료</li>
+        <li>내부 인테리어</li>
+        <li>커피 제조 설비</li>
+        <li>내부 수납 · 냉장 설비</li>
+        <li>메뉴 레시피</li>
+        <li>원가표 · 견적서 템플릿</li>
+        <li>운영 매뉴얼</li>
+        <li>브랜드 자료 · SNS 콘텐츠</li>
+        <li>인수 후 1개월 교육</li>
+        <li>현장 동행 지원</li>
+      </ul>
+      <dl class="price-flow">
+        <div><dt>STEP 1</dt><dd>상담 · 자료 안내</dd></div>
+        <div><dt>STEP 2</dt><dd>실차 확인</dd></div>
+        <div><dt>STEP 3</dt><dd>계약 · 인수</dd></div>
+        <div><dt>STEP 4</dt><dd>30일 교육 시작</dd></div>
+      </dl>
+      <!-- 가맹 비용 비교 -->
+      <div class="cmp">
+        <h3>커피 프랜차이즈 창업과 비교하면</h3>
+        <p class="cmp-lede">같은 커피 사업이라도 어디에 돈이 들어가는지가 다릅니다. 공시된 가맹점 부담금 기준으로 정리한 비교입니다.</p>
+        <div class="cmp-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th style="width:190px;">구분</th>
+                <th>프랜차이즈 A<br><span style="font-weight:400;font-size:12.5px;color:#7d7466;">메○커피 계열</span></th>
+                <th>프랜차이즈 B<br><span style="font-weight:400;font-size:12.5px;color:#7d7466;">컴○○커피 계열</span></th>
+                <th>이 패키지</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>창업 부담금</td>
+                <td><span class="num">8,014만 원</span><span class="sub">2025년 정보공개서 기준</span></td>
+                <td><span class="num">8,348만 원</span><span class="sub">2024년 정보공개서 기준</span></td>
+                <td><span class="num">별도 산정</span><span class="sub">상담 시 구성 근거와 함께 안내</span></td>
+              </tr>
+              <tr>
+                <td>별도 항목</td>
+                <td>간판 · 철거 · 냉난방 · 전기증설 · POS 등 별도</td>
+                <td>간판 · 철거 · 냉난방 · 전기증설 · POS 등 별도</td>
+                <td>차량 · 인테리어 · 장비 포함</td>
+              </tr>
+              <tr>
+                <td>로열티 · 본사 지출</td>
+                <td>매출 발생 시 지속 발생</td>
+                <td>매출 발생 시 지속 발생</td>
+                <td>없음</td>
+              </tr>
+              <tr>
+                <td>운영 공간</td>
+                <td>고정 점포<span class="sub">점포 보증금 별도</span></td>
+                <td>고정 점포<span class="sub">점포 보증금 별도</span></td>
+                <td>차량<span class="sub">임대료 없음</span></td>
+              </tr>
+              <tr>
+                <td>준비 기간</td>
+                <td>점포 계약 · 인테리어 포함 수개월</td>
+                <td>점포 계약 · 인테리어 포함 수개월</td>
+                <td>구조변경 · 인테리어 완료 상태로 인수</td>
+              </tr>
+              <tr>
+                <td>교육</td>
+                <td>본사 교육 프로그램</td>
+                <td>본사 교육 프로그램</td>
+                <td>1개월 교육 + 현장 동행</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-note">
+          프랜차이즈 A · B의 부담금은 공정거래위원회 가맹사업정보제공시스템의 정보공개서 공시 금액(각 2025년 · 2024년 기준)을 참고로 정리한 것이며,
+          별도 항목과 점포 보증금은 포함되어 있지 않습니다. 본 비교는 특정 브랜드를 평가 절하하거나 수익을 보장하기 위한 것이 아닙니다.
+        </p>
+      </div>
+      <p class="price-caution">
+        새로 준비할 경우 참고: 신규 차량 구입과 개조·인테리어에는 업계 시세 기준 통상 3,500만~6,500만 원과 2~3개월의 제작 기간이 소요되며, 설계 과정의 시행착오는 별도로 더해집니다. 이 패키지는 그 과정이 완료된 상태에 1개월 교육까지 함께 제공합니다.<br>
+        본 페이지는 매출이나 수익을 보장하는 내용을 포함하지 않습니다. 실제 운영 결과는 지역, 행사 구성, 운영 방식에 따라 달라집니다.
+        차량 상태, 설비 내역, 교육 범위 등 계약 전 확인이 필요한 사항은 상담 시 자료로 안내됩니다.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. 상담 신청 폼 -->
+<section id="consult">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">09 &mdash; CONSULTATION</span>
+      <h2>상담 신청</h2>
+      <p class="lede">실차 확인 일정, 패키지 구성 자료, 계약 절차에 대해 1:1로 안내해 드립니다.</p>
+    </div>
+    <form class="form-grid" id="consultForm">
+      <div class="field"><label for="f-name">성함</label><input id="f-name" name="name" type="text" required autocomplete="name"></div>
+      <div class="field"><label for="f-phone">연락처</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></div>
+      <div class="field"><label for="f-timing">희망 인수 시기</label>
+        <select id="f-timing" name="timing">
+          <option value="">선택해 주세요</option>
+          <option>1개월 이내</option>
+          <option>2~3개월 이내</option>
+          <option>아직 미정 (상담 후 결정)</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-exp">커피 · 운영 경험</label>
+        <select id="f-exp" name="experience">
+          <option value="">선택해 주세요</option>
+          <option>바리스타 · 카페 경력 있음</option>
+          <option>음료 제조 경험 있음</option>
+          <option>처음입니다</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column:1/-1;"><label for="f-msg">문의 내용</label><textarea id="f-msg" name="message" placeholder="궁금하신 점을 자유롭게 적어 주세요."></textarea></div>
+      <div class="form-foot">
+        <button type="submit" class="btn btn-solid" style="cursor:pointer;">상담 신청 보내기</button>
+        <p class="form-note">제출해 주신 연락처로 영업일 기준 1~2일 내에 연락드립니다.</p>
+      </div>
+    </form>
+    <div class="form-alt">
+      <span>카카오 채널 바로 문의 &rarr; <a href="https://pf.kakao.com/_XHjYn/chat" target="_blank" rel="noopener">채널 채팅 열기</a></span>
+      <span>전화 문의 &rarr; <a href="tel:01000000000" id="telLink">전화번호 확인 필요</a></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    완성형 커피차 창업 패키지 &middot; 본 페이지의 가격은 차량 · 구조변경 · 인테리어 · 장비 · 운영 시스템 · 교육이 포함된 총 패키지 가격이며, 가맹비 · 로열티는 발생하지 않습니다.<br>
+    본 페이지는 수익 보장을 약속하지 않으며, 게시된 내용은 계약 시 서면으로 다시 확인됩니다.
+  </div>
+</footer>
+
+<!-- 하단 고정 상담바 -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <span class="brand">커피차 창업 패키지</span>
+    <span class="desc">2024년식 LPG 봉고 &middot; 구조변경 · 인테리어 완료 &middot; 1개월 교육 포함</span>
+    <a href="https://pf.kakao.com/_XHjYn/chat" target="_blank" rel="noopener" class="btn btn-ghost">카카오 문의</a>
+    <a href="#consult" class="btn btn-solid">상담 신청</a>
+  </div>
+</div>
+
+<script>
+  // 폼 제출 처리: 백엔드 연결 전까지는 알림만 표시 (Google Forms / 이메일 연동 자리)
+  document.getElementById('consultForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('상담 신청이 접수되었습니다. (연동 전 데모 상태: Google Forms 또는 이메일 연결 필요)');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
